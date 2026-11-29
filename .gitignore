@@ -1,0 +1,20 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.streamlit/secrets.toml
+data/*.db
+data/audio/*
+!data/audio/.gitkeep
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
+
+# Model and cache files
+.cache/
+models/
+
+# IDE files
+.vscode/
