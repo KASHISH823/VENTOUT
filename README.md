@@ -1,48 +1,172 @@
 # VENTOUT – Voice-First Emotional Expression Platform
 
-This update adds optional multilingual speech-to-text to the existing Streamlit voice-post flow. It uses `faster-whisper` locally on the app server (CPU / int8), so no API key is required.
+> **Not every expression needs a solution. Sometimes, it just needs a space.**
 
-## Features added
-- Record a voice post with Streamlit's microphone input.
-- Choose automatic language detection, Hindi, Bengali, or English.
-- Transcribe the recording into editable text.
-- Keep the original audio available if transcription fails.
-- Save the edited transcript in the post caption when the user publishes.
-- Cache the transcription model after its first load.
-- Persist the downloaded model cache in Docker Compose.
+VENTOUT is an individual project developed for the **Scaler Competition**. It is a voice-first emotional expression platform designed to give people a comfortable space to express their thoughts and feelings without the pressure of judgement or unwanted advice.
 
-## Local installation
-Activate your existing virtual environment, then run:
+The idea is simple: sometimes people don't need someone to solve their problems. They just need a place where they can speak freely and let their thoughts out.
 
-```powershell
-pip install -r requirements.txt
-python -m streamlit run app.py
+## 🌐 Live Demo
+
+**Try VENTOUT:** https://ventout-demo.streamlit.app/
+
+**GitHub Repository:** https://github.com/KASHISH823/VENTOUT
+
+**Demo Video:** https://youtu.be/-sPWBbOlQuw?si=t_en6vmdyiJPjiyF
+
+## ✨ Features
+
+- **Voice Recording:** Record your thoughts directly through the application.
+- **Speech-to-Text:** Convert spoken words into text using Faster-Whisper.
+- **Editable Transcription:** Review and edit the generated transcript.
+- **Local Data Storage:** Uses SQLite and local storage for application data.
+- **Simple Interface:** A calm, minimal interface designed to keep the focus on expression.
+- **Docker Support:** Run the application in a container using Docker Compose.
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Streamlit | Application interface |
+| Faster-Whisper | Speech-to-text transcription |
+| SQLite | Local database |
+| Docker | Application containerization |
+| Docker Compose | Application setup and execution |
+
+## 🚀 Run Locally
+
+### Prerequisites
+
+- Python 3.10 or compatible version
+- Git
+- Internet connection for the initial speech model download
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/KASHISH823/VENTOUT.git
 ```
 
-The first transcription downloads the `base` multilingual model. This requires an internet connection and can take time. Later transcriptions reuse the downloaded model. You can set `VENTOUT_WHISPER_MODEL` to `small` for a larger model, but it uses more memory and may run more slowly on CPU.
+### 2. Navigate to the project folder
 
-For Hinglish, choose Auto-detect. Code-switching accuracy is not guaranteed; users must review and edit the transcript before posting.
+```bash
+cd VENTOUT
+```
 
-## Docker
+### 3. Create a virtual environment
+
+**Windows:**
 
 ```powershell
-docker compose config
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+### 4. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Run the application
+
+```bash
+streamlit run app.py
+```
+
+Open the local URL displayed in your terminal, usually:
+
+```text
+http://localhost:8501
+```
+
+## 🐳 Run with Docker
+
+VENTOUT also supports Docker Compose, making it easier to run the application without manually installing its Python dependencies.
+
+### Prerequisites
+
+- Docker Desktop installed and running.
+- Docker Compose available through the Docker CLI.
+
+### Start the application
+
+From the project directory, run:
+
+```bash
 docker compose up --build
 ```
 
-Open http://localhost:8501. The app starts without API keys. The speech model downloads only when the user clicks **Transcribe my recording**. Docker needs internet access for the first model download. A named volume stores downloaded model files between container rebuilds.
+Once the container starts, open:
 
-Stop with Ctrl+C, then:
+```text
+http://localhost:8501
+```
 
-```powershell
+To stop the application:
+
+```bash
 docker compose down
 ```
 
-Do not use `docker compose down -v` unless you intend to delete the persistent application data and model cache.
+The Docker configuration includes persistent volumes for application data and the speech model cache.
 
-## Important limitations
-- This prototype uses nicknames, not verified anonymous accounts.
-- Audio is stored locally or in the configured Docker volume; do not use real sensitive recordings in the demo.
-- A voice can identify a speaker. Warn users before publishing audio.
-- Whisper transcription is imperfect, especially with noisy audio, strong accents, and Hindi-English code-switching. The editable transcript and original audio must remain available.
-- The feature transcribes completed recordings; it is not live streaming transcription.
+## ⚙️ Configuration
+
+The repository includes an `.env.example` file with the available configuration placeholder.
+
+The speech model can be configured using:
+
+```env
+VENTOUT_WHISPER_MODEL=base
+```
+
+No external API key is required for the default application setup.
+
+On the first run, Faster-Whisper may need an internet connection to download the selected model. Subsequent runs can reuse the cached model.
+
+## 🔒 Privacy and Limitations
+
+VENTOUT is an early-stage prototype.
+
+- Audio and application data are stored locally in the configured application storage.
+- The current transcription workflow is not real-time streaming.
+- Transcription quality may vary depending on language, pronunciation and background noise.
+- The application is an expression platform, not a replacement for professional mental health support.
+
+Users should be mindful of the information they choose to share.
+
+## 🔮 Future Vision
+
+VENTOUT aims to grow beyond a simple voice-recording application.
+
+Some possible future directions include:
+
+- Support for multiple Indian languages.
+- Creative expression through poetry, stories and personal reflections.
+- A community where people can listen, relate and connect.
+- User-controlled interactions without pressure to give advice.
+- More accessible ways to express different emotions.
+
+These are part of the broader vision and are not all implemented in the current prototype.
+
+## 👩‍💻 Project Information
+
+| Detail | Information |
+|---|---|
+| Project Name | VENTOUT |
+| Project Type | Individual / Solo Project |
+| Competition | Scaler Competition |
+| Developer | Kashish Kumari |
+| Contact | kashishkumari823@gmail.com |
+
+## 💭 Our Philosophy
+
+*“Not every expression needs a solution. Sometimes, it just needs a space.”*
+
+VENTOUT is built around the belief that every thought deserves a space and every voice deserves to be heard.
+
+---
+
+**Developed independently by Kashish Kumari.**
