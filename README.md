@@ -1,4 +1,4 @@
-# VENTOUT – Voice transcription update
+# VENTOUT – Voice-First Emotional Expression Platform
 
 This update adds optional multilingual speech-to-text to the existing Streamlit voice-post flow. It uses `faster-whisper` locally on the app server (CPU / int8), so no API key is required.
 
